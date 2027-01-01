@@ -6,17 +6,17 @@
   <title>Lanaa AI</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f8f5f8;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0ea5e9;
-      --primary-hover: #0284c7;
+      --border: #e9dce6;
+      --primary: #df97cf;
+      --primary-hover: #cf7ec0;
       --ai-bg: #ffffff;
-      --user-bg: #0ea5e9;
+      --user-bg: #df97cf;
       --user-text: #ffffff;
-      --input-bg: #e2e8f0;
+      --input-bg: #efe7ee;
     }
 
     body.dark {
@@ -25,11 +25,11 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
-      --primary: #38bdf8;
-      --primary-hover: #0ea5e9;
+      --primary: #e39fd4;
+      --primary-hover: #cf7ec0;
       --ai-bg: #1e293b;
-      --user-bg: #0284c7;
-      --user-text: #f8fafc;
+      --user-bg: #c973b7;
+      --user-text: #ffffff;
       --input-bg: #334155;
     }
 
@@ -77,11 +77,18 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      color: #fff;
+      background: #ffffff;
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      font-size: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     .brand-info h1 {
@@ -208,6 +215,11 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .send:hover {
+      background: var(--primary-hover);
     }
 
     .send:disabled {
@@ -220,7 +232,16 @@
   <div class="app">
     <header>
       <div class="brand">
-        <div class="avatar">✦</div>
+        <div class="avatar" aria-label="Logo Lanaa AI">
+          <svg viewBox="0 0 6 6" fill="#df97cf" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="0" width="1" height="1" />
+            <rect x="2" y="1" width="1" height="2" />
+            <rect x="3" y="3" width="1" height="1" />
+            <rect x="2" y="4" width="1" height="2" />
+            <rect x="3" y="5" width="1" height="1" />
+            <rect x="4" y="4" width="1" height="1" />
+          </svg>
+        </div>
         <div class="brand-info">
           <h1>Lanaa AI</h1>
           <div class="status">Online</div>
