@@ -195,11 +195,23 @@
 
     const SYSTEM_PROMPT = 'Kamu adalah Lanaa AI, asisten AI berbahasa Indonesia yang ramah, jelas, dan ringkas.';
     const history = [];
+    function formatReply(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+}
 
     function addBubble(text, role, metaText = '') {
       const wrap = document.createElement('div');
       wrap.className = `msg ${role}`;
-      wrap.textContent = text;
+      if (role === 'ai') {
+  wrap.innerHTML = formatReply(text);
+} else {
+  wrap.textContent = text;
+}
       if (metaText) {
         const meta = document.createElement('div');
         meta.className = 'meta';
