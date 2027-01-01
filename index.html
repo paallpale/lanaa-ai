@@ -259,7 +259,7 @@
           return;
         }
 
-        loadingBubble.textContent = reply;
+        loadingBubble.innerHTML = formatReply(reply);
         history.push({ role: 'model', parts: [{ text: reply }] });
       } catch (err) {
         loadingBubble.textContent = 'Koneksi ke server terputus. Coba lagi ya.';
