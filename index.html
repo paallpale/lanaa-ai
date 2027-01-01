@@ -205,23 +205,23 @@
 }
 
     function addBubble(text, role, metaText = '') {
-      const wrap = document.createElement('div');
-      wrap.className = `msg ${role}`;
-      if (role === 'ai') {
-  wrap.innerHTML = formatReply(text);
-} else {
-  wrap.textContent = text;
+  const wrap = document.createElement('div');
+  wrap.className = `msg ${role}`;
+  if (role === 'ai') {
+    wrap.innerHTML = formatReply(text);
+  } else {
+    wrap.textContent = text;
+  }
+  if (metaText) {
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = metaText;
+    wrap.appendChild(meta);
+  }
+  chatEl.appendChild(wrap);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  return wrap;
 }
-      if (metaText) {
-        const meta = document.createElement('div');
-        meta.className = 'meta';
-        meta.textContent = metaText;
-        wrap.appendChild(meta);
-      }
-      chatEl.appendChild(wrap);
-      chatEl.scrollTop = chatEl.scrollHeight;
-      return wrap;
-    }
 
     async function sendMessage() {
       const text = inputEl.value.trim();
