@@ -85,12 +85,11 @@
       flex-shrink: 0;
     }
 
-    .avatar img,
     .avatar svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: 26px;
+      height: 26px;
       display: block;
+      shape-rendering: crispEdges;
     }
 
     .brand-info h1 {
@@ -235,8 +234,7 @@
     <header>
       <div class="brand">
         <div class="avatar" aria-label="Logo Lanaa AI">
-          <img src="/logo.png" alt="Lanaa AI" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-          <svg viewBox="0 0 100 100" fill="#df97cf" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 100 100" fill="#df97cf" xmlns="http://www.w3.org/2000/svg">
             <rect x="42" y="18" width="16" height="16" />
             <rect x="26" y="34" width="16" height="24" />
             <rect x="42" y="50" width="16" height="16" />
