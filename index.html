@@ -204,6 +204,8 @@
     }
 
     .icon-btn, .clear-btn {
+      appearance: none;
+      -webkit-appearance: none;
       border: 1px solid var(--glass-border);
       background: var(--glass-strong);
       backdrop-filter: blur(12px);
@@ -309,6 +311,8 @@
     }
 
     .msg-btn {
+      appearance: none;
+      -webkit-appearance: none;
       border: 1px solid var(--glass-border);
       background: var(--glass-strong);
       color: var(--muted);
@@ -363,6 +367,8 @@
     .chips.hidden { display: none; }
 
     .chip {
+      appearance: none;
+      -webkit-appearance: none;
       border: 1px solid var(--glass-border);
       background: var(--glass-surface);
       backdrop-filter: blur(12px);
@@ -409,6 +415,8 @@
     textarea::placeholder { color: var(--muted); }
 
     .send {
+      appearance: none;
+      -webkit-appearance: none;
       width: 42px;
       height: 42px;
       border-radius: 50%;
@@ -492,6 +500,8 @@
     }
 
     .search-box input {
+      appearance: none;
+      -webkit-appearance: none;
       flex: 1;
       min-width: 0;
       border: none;
@@ -504,6 +514,8 @@
     .search-box input::placeholder { color: var(--muted); }
 
     .new-chat-btn {
+      appearance: none;
+      -webkit-appearance: none;
       width: 100%;
       padding: 10px 14px;
       border-radius: 16px;
@@ -542,49 +554,59 @@
     .session-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 11px;
+      gap: 8px;
+      padding: 10px 12px;
       border-radius: 16px;
-      border: 1px solid transparent;
-      background: transparent;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-strong);
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
     }
 
-    .session-row:hover {
-      background: var(--glass-strong);
-    }
+    .session-row:active { transform: scale(0.98); }
 
     .session-row.active {
       background: var(--primary-soft);
-      border-color: var(--glass-border);
+      border-color: rgba(223, 151, 207, 0.55);
     }
 
     .session-title {
+      appearance: none;
+      -webkit-appearance: none;
       flex: 1;
       min-width: 0;
       font-size: 14px;
       font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       text-align: left;
+      user-select: none;
     }
 
     .session-del {
+      appearance: none;
+      -webkit-appearance: none;
       border: none;
       background: transparent;
+      box-shadow: none;
       color: var(--muted);
       font-size: 14px;
       line-height: 1;
       padding: 4px 6px;
       border-radius: 8px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .session-del:hover {
       color: var(--text);
-      background: var(--glass-strong);
+      background: var(--glass-surface);
     }
 
     .drawer-footer {
@@ -596,6 +618,8 @@
     }
 
     .drawer-item {
+      appearance: none;
+      -webkit-appearance: none;
       width: 100%;
       padding: 10px 12px;
       border-radius: 16px;
@@ -1003,11 +1027,11 @@
         const row = document.createElement('div');
         row.className = 'session-row' + (s.id === state.activeId ? ' active' : '');
 
-        const titleBtn = document.createElement('button');
-        titleBtn.type = 'button';
-        titleBtn.className = 'session-title';
-        titleBtn.textContent = s.title || 'Obrolan baru';
-        titleBtn.addEventListener('click', () => {
+        const titleEl = document.createElement('div');
+        titleEl.className = 'session-title';
+        titleEl.textContent = s.title || 'Obrolan baru';
+
+        row.addEventListener('click', () => {
           state.activeId = s.id;
           saveState();
           renderChat();
@@ -1035,7 +1059,7 @@
           renderSessionList();
         });
 
-        row.appendChild(titleBtn);
+        row.appendChild(titleEl);
         row.appendChild(delBtn);
         sessionListEl.appendChild(row);
       });
