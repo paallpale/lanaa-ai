@@ -4,20 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Lanaa AI</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 100 100' fill='%23df97cf'%3E%3Crect x='42' y='18' width='16' height='16'/%3E%3Crect x='26' y='34' width='16' height='24'/%3E%3Crect x='42' y='50' width='16' height='16'/%3E%3Crect x='26' y='66' width='16' height='18'/%3E%3Crect x='42' y='74' width='26' height='10'/%3E%3Crect x='68' y='62' width='14' height='12'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23df97cf'%3E%3Crect x='42' y='18' width='16' height='16'/%3E%3Crect x='26' y='34' width='16' height='24'/%3E%3Crect x='42' y='50' width='16' height='16'/%3E%3Crect x='26' y='66' width='16' height='18'/%3E%3Crect x='42' y='74' width='26' height='10'/%3E%3Crect x='68' y='62' width='14' height='12'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f6edf4;
-      --glass-surface: rgba(248, 228, 244, 0.24);
-      --glass-strong: rgba(255, 255, 255, 0.38);
+      --glass-surface: rgba(248, 228, 244, 0.28);
+      --glass-strong: rgba(255, 255, 255, 0.44);
+      --glass-drawer: rgba(252, 244, 250, 0.84);
       --glass-border: rgba(255, 255, 255, 0.72);
       --glass-shadow: 0 10px 28px rgba(139, 72, 126, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --ai-glass: rgba(255, 255, 255, 0.44);
+      --ai-glass: rgba(255, 255, 255, 0.46);
       --code-bg: rgba(28, 20, 32, 0.08);
       --text: #1c1420;
       --muted: #6c5a6a;
       --primary: #df97cf;
       --primary-hover: #cf7ec0;
+      --primary-soft: rgba(223, 151, 207, 0.22);
       --user-bg: rgba(223, 151, 207, 0.88);
       --user-text: #ffffff;
       --blob-1: rgba(223, 151, 207, 0.52);
@@ -27,16 +29,18 @@
 
     body.dark {
       --bg: #120d16;
-      --glass-surface: rgba(34, 24, 42, 0.34);
-      --glass-strong: rgba(52, 36, 64, 0.46);
+      --glass-surface: rgba(34, 24, 42, 0.36);
+      --glass-strong: rgba(52, 36, 64, 0.48);
+      --glass-drawer: rgba(24, 16, 31, 0.88);
       --glass-border: rgba(255, 255, 255, 0.20);
       --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --ai-glass: rgba(38, 28, 48, 0.48);
+      --ai-glass: rgba(38, 28, 48, 0.50);
       --code-bg: rgba(0, 0, 0, 0.35);
       --text: #f8f3f8;
       --muted: #b6a6b8;
       --primary: #e39fd4;
       --primary-hover: #cf7ec0;
+      --primary-soft: rgba(227, 159, 212, 0.20);
       --user-bg: rgba(201, 115, 183, 0.84);
       --user-text: #ffffff;
       --blob-1: rgba(223, 151, 207, 0.28);
@@ -118,7 +122,7 @@
 
     header {
       margin: 10px 12px 0;
-      padding: 11px 14px;
+      padding: 11px 12px;
       border-radius: 24px;
       background: var(--glass-surface);
       backdrop-filter: blur(14px) saturate(170%);
@@ -128,14 +132,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
@@ -195,7 +199,7 @@
     .actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -214,8 +218,8 @@
       flex-shrink: 0;
     }
 
-    .icon-btn:active, .clear-btn:active, .send:active, .chip:active, .msg-btn:active {
-      transform: scale(0.95);
+    .icon-btn:active, .clear-btn:active, .send:active, .chip:active, .msg-btn:active, .drawer-item:active {
+      transform: scale(0.96);
     }
 
     .icon-btn {
@@ -225,7 +229,7 @@
     }
 
     .clear-btn {
-      padding: 0 14px;
+      padding: 0 12px;
       height: 36px;
       border-radius: 18px;
       font-size: 13px;
@@ -313,7 +317,6 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: color 0.15s, transform 0.15s;
     }
 
     .msg-btn:hover { color: var(--text); }
@@ -423,14 +426,334 @@
 
     .send:hover { background: linear-gradient(145deg, #e39fd4, var(--primary-hover)); }
     .send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Drawer / Sidebar Riwayat & Profil */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 20, 0.38);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    aside.drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(84vw, 330px);
+      z-index: 40;
+      padding: 16px 14px;
+      background: var(--glass-drawer);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-right: 1px solid var(--glass-border);
+      box-shadow: 16px 0 40px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateX(-102%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    aside.drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+
+    .new-chat-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: linear-gradient(145deg, rgba(235, 173, 222, 0.88), var(--primary));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(207, 126, 192, 0.25);
+    }
+
+    .drawer-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 2px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .session-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    .session-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .session-row:hover {
+      background: var(--glass-strong);
+    }
+
+    .session-row.active {
+      background: var(--primary-soft);
+      border-color: var(--glass-border);
+    }
+
+    .session-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+
+    .session-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .session-del:hover {
+      color: var(--text);
+      background: var(--glass-strong);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-strong);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    /* Modal Profil Developer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 20, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      padding: 20px;
+      border-radius: 26px;
+      background: var(--glass-drawer);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dev-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+    }
+
+    .dev-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 1px solid var(--glass-border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .dev-meta h3 { font-size: 15px; font-weight: 700; }
+    .dev-meta p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .dev-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .dev-row {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dev-row span:first-child { color: var(--muted); }
+    .dev-row span:last-child { font-weight: 600; text-align: right; }
   </style>
 </head>
 <body>
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="drawer" id="drawer" aria-label="Menu riwayat obrolan">
+    <div class="drawer-top">
+      <div class="drawer-title">Lanaa AI</div>
+      <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="Tutup menu">✕</button>
+    </div>
+
+    <div class="search-box">
+      <span style="opacity:0.65;">🔍</span>
+      <input id="searchInput" type="text" placeholder="Cari riwayat obrolan..." />
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn" type="button">+ Obrolan baru</button>
+
+    <div class="drawer-section-label">
+      <span>Riwayat obrolan</span>
+      <span id="sessionCount">0</span>
+    </div>
+
+    <div class="session-list" id="sessionList"></div>
+
+    <div class="drawer-footer">
+      <button class="drawer-item" id="devProfileBtn" type="button">
+        <span>👤</span>
+        <span>Profil developer</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="devModal" role="dialog" aria-modal="true" aria-labelledby="devModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="devModalTitle" style="font-size:17px;font-weight:700;">Profil developer</h2>
+        <button class="icon-btn" id="closeDevBtn" type="button" aria-label="Tutup profil">✕</button>
+      </div>
+      <div class="dev-card">
+        <div class="dev-badge">P</div>
+        <div class="dev-meta">
+          <h3>paallpale</h3>
+          <p>Creator &amp; Maintainer Lanaa AI</p>
+        </div>
+      </div>
+      <div class="dev-links">
+        <div class="dev-row"><span>Repository</span><span>paallpale/lanaa-ai</span></div>
+        <div class="dev-row"><span>Deployment</span><span>lanaa-ai.vercel.app</span></div>
+        <div class="dev-row"><span>Desain</span><span>Liquid Glass (#df97cf)</span></div>
+      </div>
+    </div>
+  </div>
+
   <div class="app">
     <header>
       <div class="brand">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka riwayat">☰</button>
         <div class="avatar" aria-label="Logo Lanaa AI">
-          <svg viewBox="0 0 100 100" fill="#df97cf" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+          <svg viewBox="0 0 100 100" fill="#df97cf" xmlns="http://www.w3.org/2000/svg">
             <rect x="42" y="18" width="16" height="16" />
             <rect x="26" y="34" width="16" height="24" />
             <rect x="42" y="50" width="16" height="16" />
@@ -476,12 +799,34 @@
     const themeBtn = document.getElementById('themeBtn');
     const clearBtn = document.getElementById('clearBtn');
 
+    const menuBtn = document.getElementById('menuBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawerEl = document.getElementById('drawer');
+    const backdropEl = document.getElementById('backdrop');
+    const searchInput = document.getElementById('searchInput');
+    const newChatBtn = document.getElementById('newChatBtn');
+    const sessionListEl = document.getElementById('sessionList');
+    const sessionCountEl = document.getElementById('sessionCount');
+    const devProfileBtn = document.getElementById('devProfileBtn');
+    const devModalEl = document.getElementById('devModal');
+    const closeDevBtn = document.getElementById('closeDevBtn');
+
     const SYSTEM_PROMPT = 'Kamu adalah Lanaa AI, asisten AI yang ramah, membantu, dan menjawab dalam bahasa Indonesia dengan rapi.';
-    const STORAGE_KEY = 'lanaa-history-v1';
-    const history = [];
+    const SESSIONS_KEY = 'lanaa-sessions-v1';
 
     const SUN_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
     const MOON_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+    let state = { activeId: '', sessions: [] };
+
+    function createSession() {
+      return {
+        id: 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        title: 'Obrolan baru',
+        messages: [],
+        updatedAt: Date.now(),
+      };
+    }
 
     function readStorage(key, fallback) {
       try {
@@ -496,6 +841,34 @@
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch (_) {}
+    }
+
+    function saveState() {
+      writeStorage(SESSIONS_KEY, state);
+    }
+
+    function getActiveSession() {
+      return state.sessions.find((s) => s.id === state.activeId) || state.sessions[0];
+    }
+
+    function openDrawer() {
+      drawerEl.classList.add('open');
+      backdropEl.classList.add('open');
+      renderSessionList();
+    }
+
+    function closeDrawer() {
+      drawerEl.classList.remove('open');
+      backdropEl.classList.remove('open');
+    }
+
+    function openDevModal() {
+      closeDrawer();
+      devModalEl.classList.add('open');
+    }
+
+    function closeDevModal() {
+      devModalEl.classList.remove('open');
     }
 
     function applyTheme(theme) {
@@ -545,7 +918,8 @@
     }
 
     function syncChips() {
-      const hasUserMsg = history.some((m) => m.role === 'user');
+      const session = getActiveSession();
+      const hasUserMsg = Boolean(session?.messages?.some((m) => m.role === 'user'));
       chipsEl.classList.toggle('hidden', hasUserMsg);
     }
 
@@ -605,21 +979,88 @@
       return wrap;
     }
 
-    function renderSavedHistory() {
+    function renderSessionList() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const sorted = [...state.sessions].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const filtered = q
+        ? sorted.filter((s) => (s.title || '').toLowerCase().includes(q) ||
+            s.messages.some((m) => (m.parts?.[0]?.text || '').toLowerCase().includes(q)))
+        : sorted;
+
+      sessionCountEl.textContent = String(filtered.length);
+      sessionListEl.innerHTML = '';
+
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'meta';
+        empty.style.padding = '8px';
+        empty.textContent = 'Belum ada riwayat yang cocok.';
+        sessionListEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((s) => {
+        const row = document.createElement('div');
+        row.className = 'session-row' + (s.id === state.activeId ? ' active' : '');
+
+        const titleBtn = document.createElement('button');
+        titleBtn.type = 'button';
+        titleBtn.className = 'session-title';
+        titleBtn.textContent = s.title || 'Obrolan baru';
+        titleBtn.addEventListener('click', () => {
+          state.activeId = s.id;
+          saveState();
+          renderChat();
+          renderSessionList();
+          closeDrawer();
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'session-del';
+        delBtn.setAttribute('aria-label', 'Hapus obrolan');
+        delBtn.textContent = '🗑';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.sessions = state.sessions.filter((item) => item.id !== s.id);
+          if (!state.sessions.length) {
+            const fresh = createSession();
+            state.sessions.push(fresh);
+            state.activeId = fresh.id;
+          } else if (state.activeId === s.id) {
+            state.activeId = state.sessions[0].id;
+          }
+          saveState();
+          renderChat();
+          renderSessionList();
+        });
+
+        row.appendChild(titleBtn);
+        row.appendChild(delBtn);
+        sessionListEl.appendChild(row);
+      });
+    }
+
+    function renderChat() {
+      const session = getActiveSession();
+      const msgs = session?.messages || [];
       chatEl.innerHTML = '';
-      if (!history.length) {
-        const greeting = 'Hai! Aku Lanaa AI. Ada yang bisa kubantu hari ini?';
-        addBubble(greeting, 'ai', { allowRegenerate: false, forceScroll: true });
+
+      if (!msgs.length) {
+        addBubble('Hai! Aku Lanaa AI. Ada yang bisa kubantu hari ini?', 'ai', {
+          allowRegenerate: false,
+          forceScroll: true,
+        });
         syncChips();
         return;
       }
 
-      history.forEach((item, idx) => {
+      msgs.forEach((item, idx) => {
         const text = item.parts?.[0]?.text || '';
-        const isLastAi = item.role === 'model' && idx === history.length - 1;
+        const isLastAi = item.role === 'model' && idx === msgs.length - 1;
         addBubble(text, item.role === 'model' ? 'ai' : 'user', {
           allowRegenerate: isLastAi,
-          forceScroll: idx === history.length - 1,
+          forceScroll: idx === msgs.length - 1,
         });
       });
       syncChips();
@@ -662,6 +1103,7 @@
       const text = (presetText || inputEl.value).trim();
       if (!text || sendBtn.disabled) return;
 
+      const session = getActiveSession();
       if (!presetText) {
         inputEl.value = '';
         inputEl.style.height = 'auto';
@@ -672,22 +1114,26 @@
       });
 
       addBubble(text, 'user', { forceScroll: true });
-      history.push({ role: 'user', parts: [{ text }] });
-      writeStorage(STORAGE_KEY, history);
+      session.messages.push({ role: 'user', parts: [{ text }] });
+      if (session.title === 'Obrolan baru') {
+        session.title = text.slice(0, 36) + (text.length > 36 ? '…' : '');
+      }
+      session.updatedAt = Date.now();
+      saveState();
       syncChips();
 
       sendBtn.disabled = true;
       const loadingBubble = addBubble('', 'ai', { typing: true, forceScroll: true });
 
       try {
-        const reply = await requestReply(loadingBubble, history.slice(-12));
+        const reply = await requestReply(loadingBubble, session.messages.slice(-12));
         if (reply) {
-          history.push({ role: 'model', parts: [{ text: reply }] });
-          writeStorage(STORAGE_KEY, history);
+          session.messages.push({ role: 'model', parts: [{ text: reply }] });
         } else {
-          history.pop();
-          writeStorage(STORAGE_KEY, history);
+          session.messages.pop();
         }
+        session.updatedAt = Date.now();
+        saveState();
       } finally {
         sendBtn.disabled = false;
         scrollBottom();
@@ -695,20 +1141,23 @@
     }
 
     async function regenerateLast() {
-      if (sendBtn.disabled || history.length < 2) return;
-      if (history[history.length - 1].role !== 'model') return;
+      const session = getActiveSession();
+      if (sendBtn.disabled || session.messages.length < 2) return;
+      if (session.messages[session.messages.length - 1].role !== 'model') return;
 
-      history.pop();
-      writeStorage(STORAGE_KEY, history);
-      renderSavedHistory();
+      session.messages.pop();
+      session.updatedAt = Date.now();
+      saveState();
+      renderChat();
 
       sendBtn.disabled = true;
       const loadingBubble = addBubble('', 'ai', { typing: true, forceScroll: true });
       try {
-        const reply = await requestReply(loadingBubble, history.slice(-12));
+        const reply = await requestReply(loadingBubble, session.messages.slice(-12));
         if (reply) {
-          history.push({ role: 'model', parts: [{ text: reply }] });
-          writeStorage(STORAGE_KEY, history);
+          session.messages.push({ role: 'model', parts: [{ text: reply }] });
+          session.updatedAt = Date.now();
+          saveState();
         }
       } finally {
         sendBtn.disabled = false;
@@ -716,11 +1165,36 @@
       }
     }
 
-    function resetChat() {
-      history.length = 0;
-      writeStorage(STORAGE_KEY, history);
-      renderSavedHistory();
+    function resetActiveChat() {
+      const session = getActiveSession();
+      session.messages = [];
+      session.title = 'Obrolan baru';
+      session.updatedAt = Date.now();
+      saveState();
+      renderChat();
     }
+
+    function startNewSession() {
+      const fresh = createSession();
+      state.sessions.unshift(fresh);
+      state.activeId = fresh.id;
+      saveState();
+      renderChat();
+      renderSessionList();
+      closeDrawer();
+    }
+
+    menuBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    backdropEl.addEventListener('click', closeDrawer);
+    searchInput.addEventListener('input', renderSessionList);
+    newChatBtn.addEventListener('click', startNewSession);
+
+    devProfileBtn.addEventListener('click', openDevModal);
+    closeDevBtn.addEventListener('click', closeDevModal);
+    devModalEl.addEventListener('click', (e) => {
+      if (e.target === devModalEl) closeDevModal();
+    });
 
     sendBtn.addEventListener('click', () => sendMessage());
 
@@ -753,19 +1227,27 @@
       applyTheme(next);
     });
 
-    clearBtn.addEventListener('click', resetChat);
+    clearBtn.addEventListener('click', resetActiveChat);
 
     try {
-      const savedTheme = localStorage.getItem('lanaa-theme') || 'light';
-      applyTheme(savedTheme);
+      applyTheme(localStorage.getItem('lanaa-theme') || 'light');
     } catch (_) {
       applyTheme('light');
     }
 
-    const saved = readStorage(STORAGE_KEY, []);
-    if (Array.isArray(saved)) history.push(...saved);
-    renderSavedHistory();
+    const savedState = readStorage(SESSIONS_KEY, null);
+    if (savedState && Array.isArray(savedState.sessions) && savedState.sessions.length) {
+      state = savedState;
+      if (!state.sessions.some((s) => s.id === state.activeId)) {
+        state.activeId = state.sessions[0].id;
+      }
+    } else {
+      const initial = createSession();
+      state = { activeId: initial.id, sessions: [initial] };
+      saveState();
+    }
+
+    renderChat();
   </script>
 </body>
 </html>
-
